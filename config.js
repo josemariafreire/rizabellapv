@@ -11,9 +11,9 @@ window.CONFIG_SITE = {
   estatisticas: { fotos: 5000, videos: 1000, curtidas: 1000000 },
   desfoque: 7,
   planos: [
-    { nome: '1 mês',  valor: 'R$ 9,90', link: 'https://xyronbot.com.br/c/plano-1-2' },
-    { nome: '3 meses', valor: 'R$ 29,90', link: 'https://xyronbot.com.br/c/plano-2-2' },
-    { nome: '6 meses', valor: 'R$ 59,90', link: 'https://xyronbot.com.br/c/plano-3-2' }
+    { nome: '1 mês',  valor: 'R$ 9,90', link: 'https://xyronbot.com.br/c/plano-1-6' },
+    { nome: '3 meses', valor: 'R$ 29,90', link: 'https://xyronbot.com.br/c/plano-2-6' },
+    { nome: '6 meses', valor: 'R$ 59,90', link: 'https://xyronbot.com.br/c/plano-3-6' }
   ],
   previas: [
     { tipo: 'video', arquivo: 'https://pub-7e44288afb0d4e1cb7c00766f74b230e.r2.dev/Gravac%CC%A7a%CC%83o%20de%20Tela%202026-11-27%20a%CC%80s%2015.32.49.mov', poster: '', legenda: 'Prévia do privado 🔥', data: 'Hoje' },
