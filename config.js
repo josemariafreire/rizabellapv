@@ -7,7 +7,7 @@ window.CONFIG_SITE = {
   capa: 'https://pub-a22c0c1d9b82488cbf99b4e0dedf1593.r2.dev/capa%20do%20privacy%20.jpeg',
   fotoPerfil: 'https://pub-eba20f430314430abd690cf6c94562bc.r2.dev/c6e4925d-8b18-4b4d-8d31-8f17439eeee2.jpeg',
   fotoZoom: 1,
-  fotoPosicao: '50% 50%',
+  fotoPosicao: '50% 8%',
   estatisticas: { fotos: 5000, videos: 1000, curtidas: 1000000 },
   desfoque: 7,
   planos: [
