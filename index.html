@@ -105,6 +105,7 @@ const POSTS=[
 {id:1,t:"Prévia do privado 🔥",type:"video",src:"https://pub-7e44288afb0d4e1cb7c00766f74b230e.r2.dev/Gravac%CC%A7a%CC%83o%20de%20Tela%202026-11-27%20a%CC%80s%2015.32.49.mov",d:"Hoje"},
 {id:2,t:"Prévia do privado 🔥",type:"video",src:"https://pub-1ba3dfb682f34d4ebb4d89aecab80370.r2.dev/Gravac%CC%A7a%CC%83o%20de%20Tela%202026-11-27%20a%CC%80s%2015.34.34.mov",d:"Ontem"}];
 let S={likes:[],saved:[]};
+const blocked={}; // posts cuja prévia já passou de 3s e foi bloqueada
 try{Object.assign(S,JSON.parse(localStorage.getItem("ki4vsdown")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("ki4vsdown",JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
@@ -123,11 +124,11 @@ function render(){
   $("#feed").innerHTML=POSTS.map(p=>{
     const meta=p.type==="video"?"▶ 1 vídeo":"1 foto";
     const pv=p.type==="video"
-      ?`<video class="pv" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
+      ?`<video class="pv" data-id="${p.id}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
       :`<img class="pv" src="${p.src}" alt="" draggable="false">`;
     return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Riza Souza</b><small>@rizasouza · ${p.d}</small></div></div>
     <div class="txt">${p.t}</div>
-    <div class="media" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>Assine para ver o vídeo completo</span></div></div>
+    <div class="media${blocked[p.id]?" cens":""}" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>Assine para ver o vídeo completo</span></div></div>
     <div class="acts"><div><button class="ib ${S.likes.includes(p.id)?"on":""}" data-l="${p.id}">${ic.heart}</button><button class="ib" data-c="1">${ic.chat}</button><button class="ib" data-tip="1">${ic.usd}</button></div><button class="ib ${S.saved.includes(p.id)?"on":""}" data-b="${p.id}" style="${S.saved.includes(p.id)?"color:var(--a1)":""}">${ic.bm}</button></div></article>`}).join("");
   applySound();
 }
@@ -161,7 +162,9 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("timeupdate",e=>{
   const v=e.target;if(!v.matches||!v.matches("video.pv"))return;
-  const m=v.closest(".media");if(m)m.classList.toggle("cens",v.currentTime>=10);
+  const id=v.dataset.id;
+  if(blocked[id])return; // já bloqueado: permanece bloqueado
+  if(v.currentTime>=3){blocked[id]=1;const m=v.closest(".media");if(m)m.classList.add("cens");v.pause()}
 },true);
 render();
 </script>
