@@ -11,7 +11,7 @@ window.CONFIG_SITE = {
   estatisticas: { fotos: 5000, videos: 1000, curtidas: 1000000 },
   desfoque: 7,
   planos: [
-    { nome: '1 mês',  valor: 'R$ 11,90', link: 'https://xyronbot.com.br/c/plano-1-2' },
+    { nome: '1 mês',  valor: 'R$ 9,90', link: 'https://xyronbot.com.br/c/plano-1-2' },
     { nome: '3 meses', valor: 'R$ 29,90', link: 'https://xyronbot.com.br/c/plano-2-2' },
     { nome: '6 meses', valor: 'R$ 59,90', link: 'https://xyronbot.com.br/c/plano-3-2' }
   ],
