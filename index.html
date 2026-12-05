@@ -164,7 +164,7 @@ document.addEventListener("timeupdate",e=>{
   const v=e.target;if(!v.matches||!v.matches("video.pv"))return;
   const id=v.dataset.id;
   if(blocked[id])return; // já bloqueado: permanece bloqueado
-  if(v.currentTime>=3){blocked[id]=1;const m=v.closest(".media");if(m)m.classList.add("cens");v.pause()}
+  if(v.currentTime>=3){blocked[id]=1;const m=v.closest(".media");if(m)m.classList.add("cens")}
 },true);
 render();
 </script>
